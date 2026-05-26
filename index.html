@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Codex Auth JSON 生成器</title>
+    <link rel="icon" href="/logo.svg">
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+    <main class="page">
+        <nav class="nav">
+            <a class="nav-logo" href="https://github.com/ismoshushi" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub 仓库">
+                <img src="/logo.svg" width="44" height="44" alt="" decoding="async">
+            </a>
+            <div class="nav-links">
+                <a class="nav-pill" href="https://shop.moshushi.xyz" target="_blank" rel="noopener noreferrer">GPT充值</a>
+                <a class="nav-pill" href="https://t.me/moaiclub" target="_blank" rel="noopener noreferrer">TG 交流群</a>
+                <a class="nav-pill" href="https://x.com/MoshushiX" target="_blank" rel="noopener noreferrer">X联系我</a>
+                <a class="repo-link" href="https://github.com/ismoshushi" target="_blank"
+                    rel="noopener noreferrer">GitHub</a>
+                <a href="#guide">使用指南</a>
+                <a href="#faq">常见问题</a>
+                <a href="#about">关于</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>Codex <span>Auth JSON</span> 生成器</h1>
+                <p class="hero-subtitle">把已登录的 ChatGPT session 转成 Codex 可用的 auth.json，减少登录时手机号验证和接码的麻烦。</p>
+                <p class="hero-note">粘贴 session JSON 后在浏览器本地生成文件，页面不会上传、保存或存储您的数据。</p>
+                <div class="feature-grid" aria-label="核心特点">
+                    <div class="feature-item">
+                        <span class="feature-icon">盾</span>
+                        <div>
+                            <strong>本地处理</strong>
+                            <small>数据不上云，不存储</small>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">锁</span>
+                        <div>
+                            <strong>隐私安全</strong>
+                            <small>浏览器本地完成</small>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">闪</span>
+                        <div>
+                            <strong>快速生成</strong>
+                            <small>减少重复登录验证</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <img class="hero-logo-mark" src="/logo-mark.svg" width="180" height="180" alt="" decoding="async">
+                <div class="art-window">
+                    <span></span><span></span><span></span>
+                    <div class="art-line long"></div>
+                    <div class="art-line"></div>
+                    <div class="art-line short"></div>
+                </div>
+                <div class="art-file json-file">
+                    <strong>{ }</strong>
+                    <span>JSON</span>
+                </div>
+                <div class="art-arrow">→</div>
+                <div class="art-file auth-file">
+                    <strong>auth.json</strong>
+                    <span>✓</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="guide" class="workflow-card">
+            <article class="step step-input">
+                <div class="step-heading">
+                    <div>
+                        <div class="step-title-row">
+                            <h2>粘贴 ChatGPT session JSON</h2>
+                            <a class="session-link" href="https://chatgpt.com/api/auth/session" target="_blank"
+                                rel="noopener noreferrer">获取 session JSON</a>
+                        </div>
+                        <p>从已登录的 ChatGPT 网页应用中复制 session JSON，粘贴后即可生成 Codex 登录所需文件。</p>
+                    </div>
+                </div>
+                <textarea id="sessionInput" spellcheck="false" autocomplete="off"
+                    placeholder="在此粘贴您的 session JSON 数据..."></textarea>
+                <div class="input-footer">
+                    <div class="input-actions">
+                        <button id="pasteButton" class="secondary" type="button">从剪贴板粘贴</button>
+                        <button id="clearButton" class="secondary" type="button">清空</button>
+                    </div>
+                    <div class="input-status-group">
+                        <span id="statusBadge" class="badge badge-idle" role="status" aria-live="polite">等待输入</span>
+                        <p id="inputStatus" class="status-line" role="status" aria-live="polite">粘贴 session JSON 后会自动生成
+                            auth.json。</p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="result-card">
+            <div class="result-header">
+                <div>
+                    <h2>生成结果</h2>
+                    <p>您的 auth.json 文件生成后，可以复制或下载。</p>
+                </div>
+                <div class="result-actions">
+                    <button id="copyButton" class="secondary" type="button">复制 auth.json</button>
+                    <button id="downloadButton" class="primary" type="button">下载 auth.json</button>
+                </div>
+            </div>
+
+            <section id="details" class="details" hidden>
+                <div class="row">
+                    <span class="label">名称</span>
+                    <span id="nameValue" class="value">未返回</span>
+                </div>
+                <div class="row">
+                    <span class="label">邮箱</span>
+                    <span id="emailValue" class="value">未返回</span>
+                </div>
+                <div class="row">
+                    <span class="label">套餐</span>
+                    <span id="planValue" class="value">未返回</span>
+                </div>
+                <div class="row">
+                    <span class="label">账号 ID</span>
+                    <span id="accountValue" class="value value-code">未返回</span>
+                </div>
+            </section>
+
+            <pre id="authOutput" class="json-preview" translate="no">等待生成...</pre>
+            <p id="copyStatus" class="status-line copy-line" role="status" aria-live="polite"></p>
+            <p class="warning-line">请妥善保管您的 auth.json 文件，不要把它发送给他人。</p>
+
+            <section class="placement-guide" aria-labelledby="placementTitle">
+                <div>
+                    <h3 id="placementTitle">auth.json 放置位置</h3>
+                    <p>下载后请将文件命名为 <code>auth.json</code>，并放到对应系统的 Codex 配置目录中。</p>
+                </div>
+                <div class="path-list">
+                    <div class="path-row">
+                        <span>Windows</span>
+                        <code>%USERPROFILE%\.codex\auth.json</code>
+                    </div>
+                    <div class="path-row">
+                        <span>macOS</span>
+                        <code>~/.codex/auth.json</code>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="faq" class="info-section">
+            <div>
+                <h2>常见问题</h2>
+                <p>这个工具适合已经能登录 ChatGPT 网页，但在 Codex 登录时遇到手机号验证或接码不方便的情况。您粘贴的 session JSON 只会在当前浏览器中处理，站点不会保存输入内容。</p>
+            </div>
+            <div id="about">
+                <h2>关于</h2>
+                <p>这是一个用于将 ChatGPT session JSON 转换为 Codex 登录凭据文件的小工具。</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>本工具由浏览器本地运行</span>
+            <span>MIT License</span>
+            <span>© 2026 Codex Auth JSON 生成器</span>
+        </footer>
+    </main>
+
+    <script src="./index.js"></script>
+    <!-- <script defer
+        src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447"
+        integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ=="
+        data-cf-beacon='{"version":"2024.11.0","token":"dbc6f5b02f28413c9656bd63ad43d0de","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
+        crossorigin="anonymous"></script> -->
+</body>
+
+</html>
